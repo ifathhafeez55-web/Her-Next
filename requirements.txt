@@ -1,0 +1,4 @@
+Flask>=3.0
+pytest>=8.0
+# Optional: only needed for the "Personalise with AI" button
+anthropic>=0.40
