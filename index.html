@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <section class="intro">
+    <h1>Tell us where you are. See where to go next.</h1>
+    <p class="lede">
+      Scholarships, mentors, free courses and programs are scattered across dozens of sites.
+      Answer four questions and HerPath lists the ones that fit you, says why, and turns them into a four-week plan.
+    </p>
+  </section>
+
+  <form class="ask" action="{{ url_for('results') }}" method="get">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+    <label for="stage">Where are you in your education?</label>
+    <select id="stage" name="stage" required>
+      <option value="" disabled selected>Choose one</option>
+      {% for key, label in stages.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select>
+
+    <label for="field">What field interests you most?</label>
+    <select id="field" name="field" required>
+      <option value="" disabled selected>Choose one</option>
+      {% for key, label in fields.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select>
+
+    <label for="region">Where are you based?</label>
+    <select id="region" name="region" required>
+      <option value="" disabled selected>Choose one</option>
+      {% for key, label in regions.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select>
+
+    <fieldset>
+      <legend>What do you need right now?</legend>
+      <p class="hint">Pick any. Leave all blank to see everything that fits.</p>
+      <div class="checks">
+        {% for key, label in goals.items() %}
+        <label class="check"><input type="checkbox" name="goals" value="{{ key }}"> {{ label }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <button type="submit">Find my matches</button>
+  </form>
+</div>
+{% endblock %}

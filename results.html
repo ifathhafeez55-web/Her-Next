@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Your matches | HerPath{% endblock %}
+{% block content %}
+<div class="results">
+  <aside class="summary">
+    <h1>Your matches</h1>
+    <dl>
+      <dt>Stage</dt><dd>{{ stages[profile.stage] }}</dd>
+      <dt>Field</dt><dd>{{ fields[profile.field] }}</dd>
+      <dt>Based in</dt><dd>{{ regions[profile.region] }}</dd>
+      <dt>Looking for</dt>
+      <dd>{% if profile.goals %}{% for g in profile.goals %}{{ goals[g] }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}Everything that fits{% endif %}</dd>
+    </dl>
+    <a class="button-link" href="{{ url_for('index') }}">Change my answers</a>
+  </aside>
+
+  <div class="content">
+    {% if matches %}
+    <p class="count">{{ matches | length }} {{ 'match' if matches | length == 1 else 'matches' }}, best fit first.</p>
+    <ol class="path">
+      {% for m in matches %}
+      <li class="stop type-{{ m.opportunity.type }}">
+        <div class="stop-head">
+          <h2>{{ m.opportunity.name }}</h2>
+          <span class="tag">{{ types[m.opportunity.type] }}</span>
+        </div>
+        <p class="provider">{{ m.opportunity.provider }}</p>
+        <p>{{ m.opportunity.summary }}</p>
+        <h3>Why it matched</h3>
+        <ul class="reasons">{% for r in m.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+        <p class="note"><strong>Check before you apply:</strong> {{ m.opportunity.eligibility_note }}</p>
+        <p class="step"><strong>Your first step:</strong> {{ m.next_step }}</p>
+        <a class="button-link" href="{{ m.opportunity.url }}" target="_blank" rel="noopener noreferrer">Open the official site</a>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <section class="plan">
+      <h2>Your four-week plan</h2>
+      {% if plan.notice %}<p class="notice">{{ plan.notice }}</p>{% endif %}
+      <p class="hint">
+        {% if plan.source == 'ai' %}Personalised with Claude from your matches.{% else %}Built from your top matches.{% endif %}
+        {% if ai_ready and plan.source != 'ai' %}
+          <a href="{{ url_for('results') }}?{{ query }}&ai=1">Personalise with AI</a>
+        {% endif %}
+      </p>
+      <ol class="weeks">
+        {% for w in plan.weeks %}
+        <li>
+          <h3>Week {{ w.week }}: {{ w.title }}</h3>
+          <ul>{% for t in w.tasks %}<li>{{ t }}</li>{% endfor %}</ul>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% else %}
+    <section class="empty">
+      <h2>No matches for those answers yet</h2>
+      <p>Try choosing "Not sure yet" for your field, or pick fewer goals.</p>
+      <a class="button-link" href="{{ url_for('index') }}">Change my answers</a>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

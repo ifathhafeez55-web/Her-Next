@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HerPath{% endblock %}</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">HerPath</a>
+    <span class="track">Built for InnovateHER, Education &amp; Opportunity</span>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    Programme details change. Always confirm eligibility and deadlines on the official site before you apply.
+  </footer>
+</body>
+</html>
